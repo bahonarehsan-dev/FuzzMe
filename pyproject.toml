@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fuzzme"
+version = "1.0.0"
+description = "Enterprise Host Header Recon Engine - Virtual host discovery via Host header fuzzing"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.8"
+authors = [
+    { name = "FuzzMe Contributors" }
+]
+keywords = ["security", "recon", "host-header", "virtual-host", "bug-bounty", "fuzzing"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+]
+
+dependencies = [
+    "aiohttp>=3.8.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.21.0",
+]
+
+[project.scripts]
+fuzzme = "fuzzme.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["fuzzme*"]
+
+[tool.setuptools.package-data]
+fuzzme = ["wordlist/*.txt"]
