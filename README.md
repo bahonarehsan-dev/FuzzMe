@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/fuzzMe.png" alt="FuzzMe" width="600">
+  <img src="assets/FuzzMe.png" alt="FuzzMe" width="600">
 </p>
 
 
